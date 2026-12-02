@@ -135,7 +135,7 @@ export async function POST(request) {
     }
     if (!analise) analise = analisarPedidoLocal(pedido, categorias);
 
-    // 5) Candidatos do banco (até 20); se vierem menos de 5, completa com os recentes
+    // 5) Candidatos do banco (até 20); se vierem menos de MAX_RECOMENDACOES, completa com os recentes
     let candidatos = await buscarCandidatosIA(supabase, {
       termos: analise.termos,
       categorias: analise.categorias,

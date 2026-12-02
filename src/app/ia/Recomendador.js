@@ -144,7 +144,7 @@ export default function Recomendador() {
             </div>
             <div className="painel">
               <span style={{ display: 'inline-block' }}><Icone nome="alvo" alt="" tam={32} /></span>
-              <h3 style={{ margin: '8px 0' }}>3. Receba até 5 indicações</h3>
+              <h3 style={{ margin: '8px 0' }}>3. Receba até 8 indicações</h3>
               <p style={{ color: 'var(--muted)', fontSize: 14 }}>Cada livro vem com o motivo da escolha. Só livros do nosso catálogo, com estoque.</p>
             </div>
           </div>

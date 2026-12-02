@@ -18,7 +18,7 @@
 export const IA_API_URL = (process.env.IA_API_URL || 'https://api.groq.com/openai/v1').replace(/\/+$/, '');
 export const IA_MODELO = process.env.IA_MODELO || 'openai/gpt-oss-20b';
 const TEMPO_MAXIMO_MS = 12_000;
-const MAX_TOKENS = 700;
+const MAX_TOKENS = 1200; // cabe a resposta com até 8 livros e seus motivos
 
 /** Erro interno da IA: a rota cai no modo local, nunca mostra isto ao usuário. */
 export class ErroIA extends Error {

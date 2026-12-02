@@ -5,7 +5,7 @@ E-commerce de livros com **recomendação por IA**, feito em **Next.js 16 (App R
 - Catálogo inicial com ~600 livros reais, vitrine pública, busca e filtros por categoria.
 - Cadastro único: toda conta nasce **cliente** e pode virar **vendedor** (abre uma loja e cadastra livros com 2 fotos).
 - Carrinho (funciona deslogado), favoritos, finalização de compra e histórico de pedidos.
-- **IA de recomendação gratuita**: o leitor descreve o que quer ler e recebe até 5 livros do catálogo, cada um com o motivo da escolha. Se a IA externa falhar, o site usa um **modo local** sem IA.
+- **IA de recomendação gratuita**: o leitor descreve o que quer ler e recebe até 8 livros do catálogo, cada um com o motivo da escolha. Se a IA externa falhar, o site usa um **modo local** sem IA.
 
 > A referência completa do banco (tabelas, regras de acesso, funções e erros) está em **[`BDcontexto.md`](BDcontexto.md)**. Leia antes de mexer em qualquer coisa que acesse o Supabase.
 
@@ -75,7 +75,7 @@ O projeto não tem orçamento para APIs pagas, então a rota `POST /api/recomend
 1. **Modo IA** — provedor gratuito compatível com a API da OpenAI, chamado com `fetch` só no servidor (`src/lib/ia.js`):
    - **Chamada 1:** a IA transforma o pedido em termos de busca (em português **e** inglês, porque o catálogo inicial está em inglês) e escolhe categorias da lista real do banco.
    - O banco devolve até 20 candidatos (`buscar_livros_para_ia`).
-   - **Chamada 2:** a IA escolhe até 5 candidatos e escreve o motivo de cada um. Ids fora da lista são descartados: a IA **nunca inventa livros**.
+   - **Chamada 2:** a IA escolhe até 8 candidatos e escreve o motivo de cada um. Ids fora da lista são descartados: a IA **nunca inventa livros**.
 2. **Modo local** — sem IA externa (`src/lib/dicionario-categorias.js`): palavras do pedido + um dicionário de categorias, e os livros mais relevantes da busca com um motivo montado por modelo de texto.
 
 O modo local entra **sozinho** quando não há chave, a cota grátis acaba (HTTP 429), o provedor demora mais de 12 s, dá erro ou responde num formato inválido. Preço, título, foto e estoque mostrados vêm **sempre do banco**.
